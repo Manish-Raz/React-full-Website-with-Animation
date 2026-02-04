@@ -8,6 +8,7 @@ const Agence = () => {
 
   const imageDivRef = useRef(null);
   const imageRef=useRef(null);
+ 
 
   //array of images that will be used is displaying image in imageDivRef while scrolling
   const imageArray=[
@@ -20,17 +21,33 @@ const Agence = () => {
     'https://images.unsplash.com/photo-1618807963539-959eec192dce?q=80&w=689&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     'https://images.unsplash.com/photo-1680879419610-d4e3434a3836?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-
+    'https://images.unsplash.com/photo-1680879419610-d4e3434a3836?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+,
   ]
 
   useGSAP(function(){
     gsap.to(imageDivRef.current,{
       scrollTrigger:{
         trigger:imageDivRef.current,
-        markers:true,
+        // markers:true,
         start:'top 24%',
         end:'top -70%',
-        pin: true
+        pin: true,
+        onUpdate: (elem)=>{
+          let imgIndex;
+          if(elem.progress<1){
+             imgIndex= Math.floor(elem.progress * imageArray.length); //we don't use this as if we have nine img so 9*1 =9 and we know the array last index is 8 so it won't work here 
+
+
+          }
+          else{
+            imgIndex = imageArray.length-1;
+
+          }
+          
+        
+         imageRef.current.src =imageArray[imgIndex]
+        }
        
 
       }
@@ -75,3 +92,5 @@ export default Agence
 //pin are made true above means that element will be pinned for that % defined above //when scroller get -100% pin is removed
 //imageRef is created and ref is given to imag of div 
 //now image array is created so that with scroll we change the image
+//at scroll I am not able to get image at last scroll which i will do later on
+//need to revise gsap code first time it looks scary
